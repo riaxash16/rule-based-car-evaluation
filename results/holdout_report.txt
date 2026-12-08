@@ -1,0 +1,111 @@
+=== Majority-class baseline (hold-out test set, n=519) ===
+              precision    recall  f1-score   support
+
+       unacc       0.70      1.00      0.82       363
+         acc       0.00      0.00      0.00       115
+        good       0.00      0.00      0.00        21
+       vgood       0.00      0.00      0.00        20
+
+    accuracy                           0.70       519
+   macro avg       0.17      0.25      0.21       519
+weighted avg       0.49      0.70      0.58       519
+
+=== Expert system v1 (hold-out test set, n=519) ===
+              precision    recall  f1-score   support
+
+       unacc       1.00      0.92      0.96       363
+         acc       0.70      0.97      0.81       115
+        good       0.11      0.10      0.10        21
+       vgood       1.00      0.35      0.52        20
+
+    accuracy                           0.87       519
+   macro avg       0.70      0.58      0.60       519
+weighted avg       0.90      0.87      0.87       519
+
+--- Rules: Expert system v1 ---
+R1: safety is low -> unacc (unsafe cars are never acceptable)
+R2: capacity is 2 persons -> unacc (too small for family use)
+R3: buying + maintenance cost score <= 1 -> unacc (too expensive)
+R4: safety high, >=4 persons, boot big, cost score >= 5 -> vgood
+R5: safety high, >=4 persons, boot not small, cost score >= 4 -> good
+R6: cost score >= 2 -> acc (safe, roomy and affordable enough)
+DEFAULT: unacc
+
+=== Expert system v2 (hold-out test set, n=519) ===
+              precision    recall  f1-score   support
+
+       unacc       1.00      0.92      0.96       363
+         acc       0.78      0.94      0.85       115
+        good       0.80      0.76      0.78        21
+       vgood       0.77      1.00      0.87        20
+
+    accuracy                           0.92       519
+   macro avg       0.84      0.91      0.86       519
+weighted avg       0.93      0.92      0.92       519
+
+--- Rules: Expert system v2 ---
+(price score = buying + maintenance, 0-6, higher = cheaper;
+ comfort score = doors + boot + capacity, 0-6; safety low/med/high = 0/1/2)
+R1: safety is low -> unacc
+R2: capacity is 2 persons -> unacc
+R3: price score <= 1 -> unacc
+R4: safety high, comfort >= 4, price >= 4 -> vgood
+R5: safety >= med, comfort >= 3, price >= 5 -> good
+R6: otherwise -> acc
+DEFAULT: unacc (not reached)
+
+=== Induced decision list (CN2-style) (hold-out test set, n=519) ===
+              precision    recall  f1-score   support
+
+       unacc       0.98      0.98      0.98       363
+         acc       0.91      0.92      0.91       115
+        good       0.87      0.95      0.91        21
+       vgood       1.00      0.75      0.86        20
+
+    accuracy                           0.96       519
+   macro avg       0.94      0.90      0.91       519
+weighted avg       0.96      0.96      0.96       519
+
+--- Rules: Induced decision list (CN2-style) ---
+R1: IF safety=low THEN unacc   [covers 409, correct 409]
+R2: IF persons=2 THEN unacc   [covers 263, correct 263]
+R3: IF buying=vhigh AND maint=high THEN unacc   [covers 39, correct 39]
+R4: IF buying=high AND maint=vhigh THEN unacc   [covers 32, correct 32]
+R5: IF buying=high AND lug_boot=big THEN acc   [covers 39, correct 39]
+R6: IF buying=high AND lug_boot=med AND safety=high THEN acc   [covers 19, correct 19]
+R7: IF buying=vhigh AND lug_boot=big AND maint=low THEN acc   [covers 13, correct 13]
+R8: IF buying=med AND maint=high AND safety=high THEN acc   [covers 18, correct 17]
+R9: IF buying=vhigh AND maint=vhigh THEN unacc   [covers 27, correct 27]
+R10: IF lug_boot=big AND maint=vhigh THEN acc   [covers 21, correct 21]
+R11: IF buying=vhigh AND safety=high THEN acc   [covers 26, correct 25]
+R12: IF buying=vhigh AND lug_boot=small THEN unacc   [covers 12, correct 12]
+R13: IF maint=vhigh AND persons=4 AND safety=high THEN acc   [covers 11, correct 11]
+R14: IF buying=high AND lug_boot=small AND safety=med THEN unacc   [covers 19, correct 19]
+R15: IF buying=vhigh AND maint=med THEN acc   [covers 9, correct 9]
+R16: IF lug_boot=small AND maint=vhigh AND safety=med THEN unacc   [covers 11, correct 11]
+R17: IF buying=high AND lug_boot=small THEN acc   [covers 19, correct 16]
+R18: IF lug_boot=big AND maint=high AND safety=med THEN acc   [covers 11, correct 11]
+R19: IF lug_boot=big AND safety=high THEN vgood   [covers 28, correct 28]
+R20: IF buying=low AND lug_boot=big THEN good   [covers 10, correct 10]
+R21: IF buying=med AND maint=med AND safety=med THEN acc   [covers 13, correct 12]
+R22: IF doors=4 AND maint=vhigh THEN acc   [covers 7, correct 7]
+R23: IF buying=low AND maint=high AND safety=med THEN acc   [covers 10, correct 9]
+R24: IF lug_boot=big THEN good   [covers 6, correct 6]
+R25: IF buying=low AND lug_boot=small AND safety=med THEN acc   [covers 11, correct 9]
+R26: IF buying=high AND doors=2 THEN unacc   [covers 5, correct 5]
+R27: IF buying=high AND persons=more THEN acc   [covers 6, correct 6]
+R28: IF lug_boot=small AND maint=low AND safety=high THEN good   [covers 11, correct 9]
+R29: IF buying=low AND lug_boot=small AND maint=high THEN acc   [covers 7, correct 6]
+R30: IF buying=med AND lug_boot=small AND maint=med THEN acc   [covers 7, correct 6]
+R31: IF doors=2 AND maint=vhigh THEN unacc   [covers 6, correct 5]
+R32: IF maint=vhigh THEN acc   [covers 6, correct 6]
+R33: IF doors=5more AND lug_boot=med AND safety=high THEN vgood   [covers 8, correct 8]
+R34: IF buying=low AND lug_boot=small THEN good   [covers 7, correct 6]
+R35: IF lug_boot=med AND maint=high THEN acc   [covers 11, correct 8]
+R36: IF doors=4 AND safety=high THEN vgood   [covers 7, correct 7]
+R37: IF buying=low AND safety=high THEN good   [covers 6, correct 5]
+R38: IF doors=2 AND lug_boot=med THEN acc   [covers 11, correct 8]
+R39: IF buying=low THEN good   [covers 7, correct 6]
+R40: IF lug_boot=small AND maint=low THEN acc   [covers 6, correct 5]
+R41: IF buying=med AND maint=low THEN good   [covers 6, correct 5]
+DEFAULT: unacc
