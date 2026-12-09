@@ -22,7 +22,6 @@ import os
 import numpy as np
 import pandas as pd
 import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split, StratifiedKFold
 from sklearn.metrics import (accuracy_score, f1_score, precision_recall_fscore_support,
@@ -379,7 +378,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/car.data")
     ap.add_argument("--out", default="results")
-    args = ap.parse_args()
+    args, unknown = ap.parse_known_args()
     os.makedirs(args.out, exist_ok=True)
 
     df = load_data(args.data)
